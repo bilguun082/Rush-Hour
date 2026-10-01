@@ -95,7 +95,7 @@ class BoundaryCollisionTest {
     @Test
     void targetCarACanExitThroughRightPhantomColumn() {
         // Car A is a target car. When tail is at col 11, moving +1 puts tail in phantom col 12.
-        Vehicle carA = new Vehicle('A', new Position(Board.EXIT_ROW, 10), 2,
+        Vehicle carA = new Vehicle('A', new Position(1, 10), 2,
                 Orientation.HORIZONTAL, true);
         Board board = singleCarBoard(carA);
 
@@ -105,7 +105,7 @@ class BoundaryCollisionTest {
     @Test
     void targetCarBCanExitThroughLeftPhantomColumn() {
         // Car B is a target car. When head is at col 0, moving -1 puts head in phantom col -1.
-        Vehicle carB = new Vehicle('B', new Position(Board.EXIT_ROW, 0), 2,
+        Vehicle carB = new Vehicle('B', new Position(1, 0), 2,
                 Orientation.HORIZONTAL, true);
         Board board = singleCarBoard(carB);
 
@@ -115,7 +115,7 @@ class BoundaryCollisionTest {
     @Test
     void nonTargetCarCannotUseExitColumn() {
         // An obstacle at exit row, approaching right boundary — must be blocked
-        Vehicle obs = new Vehicle('C', new Position(Board.EXIT_ROW, 10), 2,
+        Vehicle obs = new Vehicle('C', new Position(1, 10), 2,
                 Orientation.HORIZONTAL, false);   // NOT a target car
         Board board = singleCarBoard(obs);
 
@@ -134,7 +134,7 @@ class BoundaryCollisionTest {
         // Here we directly construct a board where A is at col 11 (tail = 12 > COLS).
         // Board constructor only places in-bounds cells; we test via isPlayerAWinner after applyMove.
 
-        Vehicle carA = new Vehicle('A', new Position(Board.EXIT_ROW, 10), 2,
+        Vehicle carA = new Vehicle('A', new Position(1, 10), 2,
                 Orientation.HORIZONTAL, true);
         Board board = singleCarBoard(carA);
 
@@ -145,7 +145,7 @@ class BoundaryCollisionTest {
 
     @Test
     void boardDetectsPlayerBWinWhenCarExitsLeft() {
-        Vehicle carB = new Vehicle('B', new Position(Board.EXIT_ROW, 0), 2,
+        Vehicle carB = new Vehicle('B', new Position(1, 0), 2,
                 Orientation.HORIZONTAL, true);
         Board board = singleCarBoard(carB);
 

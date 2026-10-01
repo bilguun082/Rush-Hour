@@ -1,17 +1,19 @@
 {
+  "rows": 6,
+  "cols": 12,
   "vehicles": [
-    { "id": "A", "row": 2, "col": 9, "length": 2, "orientation": "HORIZONTAL", "target": true  },
-    { "id": "B", "row": 2, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": true  },
+    { "id": "A", "row": 1, "col": 9, "length": 2, "orientation": "HORIZONTAL", "target": true  },
+    { "id": "B", "row": 1, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": true  },
     { "id": "C", "row": 0, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": false },
     { "id": "D", "row": 0, "col": 10,"length": 2, "orientation": "HORIZONTAL", "target": false },
     { "id": "1", "row": 0, "col": 5, "length": 2, "orientation": "VERTICAL",   "target": false },
     { "id": "2", "row": 1, "col": 3, "length": 2, "orientation": "VERTICAL",   "target": false },
-    { "id": "3", "row": 2, "col": 7, "length": 2, "orientation": "HORIZONTAL", "target": false },
-    { "id": "E", "row": 1, "col": 8, "length": 2, "orientation": "HORIZONTAL", "target": false },
-    { "id": "4", "row": 3, "col": 9, "length": 2, "orientation": "VERTICAL",   "target": false },
-    { "id": "5", "row": 4, "col": 1, "length": 2, "orientation": "HORIZONTAL", "target": false },
-    { "id": "6", "row": 4, "col": 5, "length": 2, "orientation": "HORIZONTAL", "target": false },
-    { "id": "7", "row": 5, "col": 7, "length": 2, "orientation": "HORIZONTAL", "target": false },
-    { "id": "F", "row": 5, "col": 2, "length": 2, "orientation": "HORIZONTAL", "target": false }
+    { "id": "3", "row": 1, "col": 7, "length": 2, "orientation": "HORIZONTAL", "target": false },
+    { "id": "4", "row": 2, "col": 9, "length": 2, "orientation": "VERTICAL",   "target": false },
+    { "id": "5", "row": 3, "col": 1, "length": 2, "orientation": "HORIZONTAL", "target": false },
+    { "id": "6", "row": 3, "col": 5, "length": 2, "orientation": "HORIZONTAL", "target": false },
+    { "id": "F", "row": 4, "col": 2, "length": 2, "orientation": "HORIZONTAL", "target": false },
+    { "id": "7", "row": 4, "col": 7, "length": 2, "orientation": "HORIZONTAL", "target": false },
+    { "id": "E", "row": 5, "col": 5, "length": 2, "orientation": "HORIZONTAL", "target": false }
   ]
 }

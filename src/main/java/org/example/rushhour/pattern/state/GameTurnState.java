@@ -4,32 +4,45 @@ import org.example.rushhour.model.GameState;
 import org.example.rushhour.model.Move;
 
 /**
- * State Pattern — Defines the contract for each phase of the game turn cycle.
+ * <strong>State Pattern</strong> — Defines the contract for each phase of the
+ * game turn cycle.
  *
- * <p>Concrete states:
- * <ul>
- *   <li>{@link HumanTurnState}   – Human player's turn; routes to HumanInputStrategy</li>
- *   <li>{@link MachineTurnState} – AI player's turn; routes to RandomAiStrategy</li>
- *   <li>{@link GameOverState}    – Terminal state; blocks all further moves</li>
- * </ul>
+ * <p>The game has three phases:
+ * <ol>
+ *   <li>{@link HumanTurnState}   – Human player's turn; prompts the console
+ *       and loops until valid input is received.</li>
+ *   <li>{@link MachineTurnState} – AI player's turn; delegates to
+ *       {@link org.example.rushhour.pattern.strategy.RandomAiStrategy}.</li>
+ *   <li>{@link GameOverState}    – Terminal state; silently rejects all further moves.</li>
+ * </ol>
  *
- * <p>The controller holds a reference to the current {@code GameTurnState} and
- * delegates all turn-related behaviour through it, eliminating cascading if/else
- * blocks and making new turn types easy to add.
+ * <p>The game session holds a reference to the current {@code GameTurnState} and
+ * delegates all turn logic through it, replacing a cascade of if/else blocks with
+ * polymorphic dispatch.
  */
 public interface GameTurnState {
 
     /**
-     * Handles one full turn: selects a move (possibly blocking for human input),
-     * validates it, applies it to the board, and checks win conditions.
+     * Handles one complete turn: selects a move, validates it, applies it to the
+     * board, and checks win conditions.
      *
-     * @param state    the mutable game state
-     * @param context  the controller that owns this state (for state transitions)
+     * <p>After a successful turn the implementation is responsible for:
+     * <ul>
+     *   <li>Calling {@link TurnContext#onMovePlayed} if a move was applied.</li>
+     *   <li>Calling {@link TurnContext#onGameOver} if a win condition is met.</li>
+     *   <li>Calling {@link TurnContext#setState} to transition to the next state.</li>
+     * </ul>
+     *
+     * @param state   the mutable game state
+     * @param context the owning game session used for state transitions and display
      */
     void handleTurn(GameState state, TurnContext context);
 
     /**
-     * Returns a human-readable label for this state (used in the UI status bar).
+     * Returns a short, human-readable status label for this state.
+     * Displayed in the console header on each turn.
+     *
+     * @return status label string
      */
     String getStatusLabel();
 }

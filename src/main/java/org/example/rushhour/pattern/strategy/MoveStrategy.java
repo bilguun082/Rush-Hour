@@ -4,26 +4,30 @@ import org.example.rushhour.model.GameState;
 import org.example.rushhour.model.Move;
 
 /**
- * Strategy Pattern — Move-generation strategy.
+ * <strong>Strategy Pattern</strong> — Defines the interface for selecting the
+ * next move in the Rush Hour game.
  *
- * <p>Encapsulates how a player selects the next {@link Move} to play.
- * Concrete implementations:
+ * <p>By depending only on this interface, the game session is completely decoupled
+ * from <em>how</em> a move is selected — whether it is typed by a human on the
+ * console or computed algorithmically by the AI engine.
+ *
+ * <h3>Implementations</h3>
  * <ul>
- *   <li>{@link HumanInputStrategy}  – reads from JavaFX UI events</li>
- *   <li>{@link RandomAiStrategy}    – uniform random selection over legal moves</li>
+ *   <li>{@link HumanConsoleStrategy} – prompts the human on {@code System.in}.</li>
+ *   <li>{@link RandomAiStrategy}     – uniform random selection over all legal moves.</li>
  * </ul>
- *
- * <p>By depending only on this interface the {@code GameController} is completely
- * decoupled from whether the current player is human or AI.
  */
 public interface MoveStrategy {
 
     /**
      * Selects and returns the next move for the current player.
-     * May block (for human input) or return immediately (for AI).
      *
-     * @param state the current (immutable-view) game state
-     * @return the chosen Move, or {@code null} if no move is available
+     * <p>For human strategies this method typically blocks until the player
+     * enters valid input. For AI strategies it returns immediately.
+     *
+     * @param state the current game state (read-only view; do not mutate)
+     * @return the chosen {@link Move}, or {@code null} to signal that the player
+     *         wishes to quit / no moves are available
      */
     Move selectMove(GameState state);
 }
