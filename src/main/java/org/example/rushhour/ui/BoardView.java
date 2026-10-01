@@ -8,7 +8,9 @@ import javafx.scene.text.FontWeight;
 import org.example.rushhour.model.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+
 
 /**
  * JavaFX Canvas-based view that renders the Rush Hour board.
