@@ -106,8 +106,8 @@ class CoordinateAndMoveParserTest {
 
     @Test
     void parseMoveByCoordinateSelection() {
-        // Vehicle A has head at (1, 9) which is j2
-        Move m = moveParser.parse("j2 right 1", board);
+        // Vehicle A has head at (1, 2) which is c2
+        Move m = moveParser.parse("c2 right 1", board);
         assertThat(m).isNotNull();
         assertThat(m.vehicle().getId()).isEqualTo('A');
         assertThat(m.delta()).isEqualTo(1);
