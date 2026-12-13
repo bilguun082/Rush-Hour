@@ -7,75 +7,51 @@ import org.example.rushhour.pattern.strategy.HumanConsoleStrategy;
 import org.example.rushhour.ui.MoveParser;
 
 /**
- * <strong>State Pattern</strong> — Concrete state for the human player's turn.
- *
- * <h3>Turn flow</h3>
- * <ol>
- *   <li>Display the current board via {@link TurnContext#showBoard}.</li>
- *   <li>Display the help hint.</li>
- *   <li>Read a command line from the console via {@link TurnContext#readCommand}.</li>
- *   <li>Handle special commands ({@code board}, {@code help}, {@code quit}).</li>
- *   <li>Attempt to parse the input as a move using
- *       {@link org.example.rushhour.ui.MoveParser}.</li>
- *   <li>Validate the parsed move with {@link org.example.rushhour.model.Board#canMove}.</li>
- *   <li>If valid: apply the move, check win condition, transition state.</li>
- *   <li>If invalid: display an error and restart the loop at step 3.</li>
- * </ol>
- *
- * <p>The retry loop is entirely contained in this class, keeping the game session
- * free of turn-specific logic.
+ * State Pattern - Concrete state for the human player's turn.
  */
 public class HumanTurnState implements GameTurnState {
 
-    /** Strategy used to read raw input from the console. */
+    /**
+ * Strategy used to read raw input from the console.
+ */
     private final HumanConsoleStrategy inputStrategy;
 
-    /** The machine state to transition to after a successful human move. */
+    /**
+ * The machine state to transition to after a successful human move.
+ */
     private MachineTurnState machineTurnState;
 
-    /** Parser that converts text commands to {@link Move} objects. */
+    /**
+ * Parser that converts text commands to Move objects.
+ */
     private final MoveParser moveParser = new MoveParser();
 
-    /** Logger for move and error events. */
-    private final GameLogger log = GameLogger.getInstance();
-
-    // -------------------------------------------------------------------------
-    // Constructor
-    // -------------------------------------------------------------------------
-
     /**
-     * Creates a HumanTurnState backed by the given console input strategy.
-     *
-     * @param inputStrategy the strategy that reads from the console (must not be {@code null})
-     */
+ * Logger for move and error events.
+ */
+    private final GameLogger log = GameLogger.getInstance();
+    // Constructor
+    /**
+ * Creates a HumanTurnState backed by the given console input strategy.
+ * @param inputStrategy the strategy that reads from the console (must not be null)
+ */
     public HumanTurnState(HumanConsoleStrategy inputStrategy) {
         this.inputStrategy = inputStrategy;
     }
 
     /**
-     * Sets the machine state to transition to after a successful human turn.
-     * Called by the game session after both states are constructed.
-     *
-     * @param machineTurnState the machine turn state (must not be {@code null})
-     */
+ * Sets the machine state to transition to after a successful human turn.
+ * @param machineTurnState the machine turn state (must not be null)
+ */
     public void setMachineTurnState(MachineTurnState machineTurnState) {
         this.machineTurnState = machineTurnState;
     }
-
-    // -------------------------------------------------------------------------
     // GameTurnState
-    // -------------------------------------------------------------------------
-
     /**
-     * Runs the human player's turn loop.
-     *
-     * <p>The loop continues until the player enters a valid move, types {@code quit},
-     * or the input stream closes. Special commands ({@code board}, {@code help}) are
-     * handled inside the loop without consuming a turn.
-     *
-     * @param state   the mutable game state
-     * @param context the game session used for display and state transitions
-     */
+ * Runs the human player's turn loop.
+ * @param state   the mutable game state
+ * @param context the game session used for display and state transitions
+ */
     @Override
     public void handleTurn(GameState state, TurnContext context) {
         context.showBoard(state);
@@ -131,19 +107,17 @@ public class HumanTurnState implements GameTurnState {
     }
 
     /**
-     * Returns a one-line hint displayed at the start of each human turn.
-     *
-     * @return the hint string
-     */
+ * Returns a one-line hint displayed at the start of each human turn.
+ * @return the hint string
+ */
     private String getHint() {
         return "  Commands: <id> <direction> <steps>  |  board  |  help  |  quit";
     }
 
     /**
-     * Returns a multi-line help string explaining all valid commands.
-     *
-     * @return the help text
-     */
+ * Returns a multi-line help string explaining all valid commands.
+ * @return the help text
+ */
     private String getHelp() {
         return """
                 --- Help ---
@@ -160,16 +134,17 @@ public class HumanTurnState implements GameTurnState {
                 """;
     }
 
-    /** {@inheritDoc} */
+    /**
+ * Returns the status label.
+ */
     @Override
     public String getStatusLabel() {
         return "Human's turn";
     }
 
     /**
-     * Returns the underlying console input strategy (used for testing).
-     *
-     * @return the {@link HumanConsoleStrategy}
-     */
+ * Returns the underlying console input strategy (used for testing).
+ * @return the HumanConsoleStrategy
+ */
     public HumanConsoleStrategy getInputStrategy() { return inputStrategy; }
 }

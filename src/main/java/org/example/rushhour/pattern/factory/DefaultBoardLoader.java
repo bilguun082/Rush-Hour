@@ -6,37 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <strong>Factory Method Pattern</strong> — Concrete loader for the hardcoded
- * default 6×12 Rush Hour board.
- *
- * <p>This loader is used as a fallback when no external configuration file is
- * available. It produces a balanced, contested 2-player board where both hero
- * cars must clear obstacles before reaching their exits.
- *
- * <h3>Default layout</h3>
- * <pre>
- *   col:  a  b  c  d  e  f  g  h  i  j  k  l
- * row 1:  C  C  .  .  1  .  .  .  2  .  D  D
- * row 2:  .  .  A  A  1  .  3  .  2  .  4  . → [EXIT A]
- * row 3:  .  5  .  .  1  .  3  .  .  .  4  .
- * row 4: ←.  5  .  6  6  .  3  .  B  B  4  .
- * row 5:  .  .  .  7  .  .  .  E  E  .  .  .
- * row 6:  .  F  F  7  .  .  8  8  .  .  .  .
- * </pre>
- *
- * <ul>
- *   <li>Car {@code A} (human, exits right) starts at row 2, columns c–d, blocked by obstacles 1, 3, 2, 4.</li>
- *   <li>Car {@code B} (AI, exits left) starts at row 4, columns i–j, blocked by obstacles 3, 6, 5.</li>
- *   <li>All other vehicles are neutral obstacles.</li>
- * </ul>
+ * Factory Method Pattern - Concrete loader for the hardcoded default 6×12 Rush Hour board.
  */
 public class DefaultBoardLoader extends BoardLoader {
 
     /**
-     * Builds and returns the default 6×12 Rush Hour board.
-     *
-     * @return the hardcoded default {@link Board}
-     */
+ * Builds and returns the default 6×12 Rush Hour board.
+ * @return the hardcoded default Board
+ */
     @Override
     public Board load() {
         List<Vehicle> vehicles = new ArrayList<>();

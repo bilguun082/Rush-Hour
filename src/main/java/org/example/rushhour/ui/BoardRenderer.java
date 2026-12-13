@@ -8,36 +8,22 @@ import java.io.PrintStream;
 import java.util.Optional;
 
 /**
- * Renders an N&times;M {@link Board} to character streams or returns it as a formatted String.
- *
- * <p><strong>Display Features:</strong></p>
- * <ul>
- *   <li>Column headers with letters (<code>a, b, c, ...</code>)</li>
- *   <li>Row headers with 1-based numbers (<code>1, 2, 3, ...</code>)</li>
- *   <li>Exit indicators:
- *     <ul>
- *       <li><code>[EXIT B] ←</code> on the left margin of Hero Car B's row</li>
- *       <li><code>→ [EXIT A]</code> on the right margin of Hero Car A's row</li>
- *     </ul>
- *   </li>
- *   <li>Vehicle legend displaying each vehicle's ID, type, orientation, length, and coordinate</li>
- * </ul>
+ * Renders an NxM Board to character streams or returns it as a formatted String.
  */
 public class BoardRenderer {
 
     /**
-     * Constructs a new {@code BoardRenderer}.
-     */
+ * Constructs a new BoardRenderer.
+ */
     public BoardRenderer() {
     }
 
     /**
-     * Renders the given board to the specified {@link PrintStream}.
-     *
-     * @param board the {@link Board} to render
-     * @param out   the destination {@link PrintStream} (e.g. System.out)
-     * @throws NullPointerException if board or out is null
-     */
+ * Renders the given board to the specified PrintStream.
+ * @param board the Board to render
+ * @param out   the destination PrintStream (e.g. System.out)
+ * @throws NullPointerException if board or out is null
+ */
     public void render(Board board, PrintStream out) {
         if (board == null || out == null) {
             throw new NullPointerException("Board and PrintStream must not be null");
@@ -46,11 +32,10 @@ public class BoardRenderer {
     }
 
     /**
-     * Converts the current state of the board into a formatted multi-line string.
-     *
-     * @param board the board to render
-     * @return multi-line string representation including borders, headers, and exit labels
-     */
+ * Converts the current state of the board into a formatted multi-line string.
+ * @param board the board to render
+ * @return multi-line string representation including borders, headers, and exit labels
+ */
     public String renderToString(Board board) {
         StringBuilder sb = new StringBuilder();
 
@@ -128,12 +113,10 @@ public class BoardRenderer {
     }
 
     /**
-     * Renders a vehicle legend listing each vehicle on the board, its orientation, length,
-     * head position in user notation, and whether it is a hero car.
-     *
-     * @param board the board whose vehicles will be listed
-     * @return formatted legend string
-     */
+ * Renders a vehicle legend listing each vehicle on the board, its orientation, length, head position in user notation, and whether it is a hero car.
+ * @param board the board whose vehicles will be listed
+ * @return formatted legend string
+ */
     public String renderLegend(Board board) {
         StringBuilder sb = new StringBuilder();
         sb.append("Vehicles on board:\n");

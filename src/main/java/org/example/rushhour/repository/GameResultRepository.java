@@ -11,32 +11,15 @@ import java.util.List;
 
 /**
  * Repository for persisting and retrieving game results from the H2 database.
- *
- * <p>All database operations use standard JDBC {@link PreparedStatement} with
- * explicit transaction control ({@code autoCommit=false} → {@code commit()}).
- * No ORM framework is required.
- *
- * <h3>Table: {@code game_results}</h3>
- * <pre>
- * id | played_at | board_name | board_rows | board_cols | winner | total_moves | duration_seconds
- * </pre>
  */
 public class GameResultRepository {
 
     private final GameLogger log = GameLogger.getInstance();
-
-    // -------------------------------------------------------------------------
     // Write operations
-    // -------------------------------------------------------------------------
-
     /**
-     * Persists the result of a completed game to the database.
-     *
-     * <p>The operation runs inside a transaction that is committed atomically.
-     * If any error occurs the transaction is rolled back and the error is logged.
-     *
-     * @param state the completed {@link GameState}; {@code winner} must be set
-     */
+ * Persists the result of a completed game to the database.
+ * @param state the completed GameState; winner must be set
+ */
     public void saveResult(GameState state) {
         String sql = """
                 INSERT INTO game_results
@@ -63,17 +46,12 @@ public class GameResultRepository {
             log.dbError("saveResult", e.getMessage());
         }
     }
-
-    // -------------------------------------------------------------------------
     // Read operations
-    // -------------------------------------------------------------------------
-
     /**
-     * Returns the {@code limit} most recently completed games, newest first.
-     *
-     * @param limit maximum number of records to return
-     * @return list of game result DTOs; empty if no games have been played
-     */
+ * Returns the limit most recently completed games, newest first.
+ * @param limit maximum number of records to return
+ * @return list of game result DTOs; empty if no games have been played
+ */
     public List<GameResult> getRecentGames(int limit) {
         String sql = """
                 SELECT id, played_at, board_name, board_rows, board_cols,
@@ -108,23 +86,18 @@ public class GameResultRepository {
         }
         return results;
     }
-
-    // -------------------------------------------------------------------------
     // Inner DTO
-    // -------------------------------------------------------------------------
-
     /**
-     * Immutable data-transfer object representing one row from {@code game_results}.
-     *
-     * @param id              auto-generated row id
-     * @param playedAt        timestamp of when the game was played
-     * @param boardName       name of the board configuration, or {@code null}
-     * @param boardRows       number of rows on the board (N)
-     * @param boardCols       number of columns on the board (M)
-     * @param winner          display name of the winning player
-     * @param totalMoves      number of turns played
-     * @param durationSeconds wall-clock game duration in seconds
-     */
+ * Immutable data-transfer object representing one row from game_results.
+ * @param id              auto-generated row id
+ * @param playedAt        timestamp of when the game was played
+ * @param boardName       name of the board configuration, or null
+ * @param boardRows       number of rows on the board (N)
+ * @param boardCols       number of columns on the board (M)
+ * @param winner          display name of the winning player
+ * @param totalMoves      number of turns played
+ * @param durationSeconds wall-clock game duration in seconds
+ */
     public record GameResult(
             int id,
             LocalDateTime playedAt,
@@ -136,10 +109,9 @@ public class GameResultRepository {
             int durationSeconds
     ) {
         /**
-         * Returns a formatted summary line suitable for the console history display.
-         *
-         * @return formatted string, e.g. {@code "#1  Player 1      14 moves  37s  [2026-10-01]"}
-         */
+ * Returns a formatted summary line suitable for the console history display.
+ * @return formatted string, e.g. "#1  Player 1      14 moves  37s  [2026-10-01]"
+ */
         @Override
         public String toString() {
             String name = boardName != null ? boardName : "default";

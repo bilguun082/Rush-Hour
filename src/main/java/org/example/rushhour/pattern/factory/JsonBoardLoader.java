@@ -9,54 +9,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <strong>Factory Method Pattern</strong> — Concrete loader that reads a board
- * configuration from a JSON resource file on the classpath.
- *
- * <h3>Expected JSON format</h3>
- * <pre>{@code
- * {
- *   "rows": 6,
- *   "cols": 12,
- *   "vehicles": [
- *     { "id": "A", "row": 1, "col": 9, "length": 2, "orientation": "HORIZONTAL", "target": true },
- *     { "id": "B", "row": 1, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": true },
- *     { "id": "C", "row": 0, "col": 0, "length": 2, "orientation": "HORIZONTAL", "target": false }
- *   ]
- * }
- * }</pre>
- *
- * <p>If the {@code "rows"} or {@code "cols"} fields are absent, the defaults
- * {@code 6} and {@code 12} are used. If the resource file cannot be found or
- * parsed, this loader transparently falls back to the {@link DefaultBoardLoader}.
+ * Factory Method Pattern - Concrete loader that reads a board configuration from a JSON resource file on the classpath.
  */
 public class JsonBoardLoader extends BoardLoader {
 
-    /** Classpath-relative path to the JSON resource, e.g. {@code "default_board.json"}. */
-    private final String resourcePath;
-
-    // -------------------------------------------------------------------------
-    // Constructor
-    // -------------------------------------------------------------------------
-
     /**
-     * Creates a JSON loader for the given classpath resource.
-     *
-     * @param resourcePath path to the JSON file relative to the classpath root
-     */
+ * Classpath-relative path to the JSON resource, e.
+ */
+    private final String resourcePath;
+    // Constructor
+    /**
+ * Creates a JSON loader for the given classpath resource.
+ * @param resourcePath path to the JSON file relative to the classpath root
+ */
     public JsonBoardLoader(String resourcePath) {
         this.resourcePath = resourcePath;
     }
-
-    // -------------------------------------------------------------------------
     // BoardLoader
-    // -------------------------------------------------------------------------
-
     /**
-     * Loads the board from the JSON resource, or falls back to the default board
-     * if the resource is missing or malformed.
-     *
-     * @return a valid {@link Board}; never {@code null}
-     */
+ * Loads the board from the JSON resource, or falls back to the default board if the resource is missing or malformed.
+ * @return a valid Board; never null
+ */
     @Override
     public Board load() {
         InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);

@@ -18,53 +18,52 @@ import java.util.Scanner;
 
 /**
  * Orchestrates a complete two-player Rush Hour game session between a Human and Machine player.
- *
- * <p><strong>Design Patterns Implemented:</strong></p>
- * <ul>
- *   <li><strong>State Pattern:</strong> Implements {@link TurnContext} to manage state transitions between
- *       {@link HumanTurnState}, {@link MachineTurnState}, and {@link GameOverState}.</li>
- *   <li><strong>Strategy Pattern:</strong> Employs {@link HumanConsoleStrategy} for human input and
- *       {@link org.example.rushhour.pattern.strategy.RandomAiStrategy} for machine move selection.</li>
- * </ul>
- *
- * <p><strong>Persistence &amp; Logging:</strong></p>
- * <ul>
- *   <li>Saves completed match records to relational DB via {@link GameResultRepository}</li>
- *   <li>Logs start, moves, errors, and end events using {@link GameLogger}</li>
- * </ul>
  */
 public class GameSession implements TurnContext {
 
-    /** The runtime state of the current match. */
+    /**
+ * The runtime state of the current match.
+ */
     private final GameState gameState;
 
-    /** Currently active turn state in the State pattern. */
+    /**
+ * Currently active turn state in the State pattern.
+ */
     private GameTurnState currentState;
 
-    /** Renderer for displaying board states in the terminal. */
+    /**
+ * Renderer for displaying board states in the terminal.
+ */
     private final BoardRenderer renderer;
 
-    /** Database repository for match history persistence. */
+    /**
+ * Database repository for match history persistence.
+ */
     private final GameResultRepository resultRepository;
 
-    /** Logger instance for match events. */
+    /**
+ * Logger instance for match events.
+ */
     private final GameLogger logger;
 
-    /** Input scanner for receiving user move commands. */
+    /**
+ * Input scanner for receiving user move commands.
+ */
     private final Scanner scanner;
 
-    /** Output stream for displaying board and feedback. */
+    /**
+ * Output stream for displaying board and feedback.
+ */
     private final PrintStream out;
 
     /**
-     * Constructs a new {@code GameSession} with board, board title, input scanner, and output stream.
-     *
-     * @param board            the initial {@link Board} configuration
-     * @param boardName        display name of the board layout
-     * @param resultRepository repository for database persistence
-     * @param scanner          input scanner
-     * @param out              output stream
-     */
+ * Constructs a new GameSession with board, board title, input scanner, and output stream.
+ * @param board            the initial Board configuration
+ * @param boardName        display name of the board layout
+ * @param resultRepository repository for database persistence
+ * @param scanner          input scanner
+ * @param out              output stream
+ */
     public GameSession(Board board, String boardName, GameResultRepository resultRepository,
                        Scanner scanner, PrintStream out) {
         this.resultRepository = resultRepository;
@@ -91,8 +90,8 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Executes the main game loop until a winner is determined or the user quits.
-     */
+ * Executes the main game loop until a winner is determined or the user quits.
+ */
     public void play() {
         out.println("\n=======================================================");
         out.println("              RUSH HOUR: 2-PLAYER MATCH                ");
@@ -121,21 +120,19 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Transitions to the new game turn state.
-     *
-     * @param nextState the next {@link GameTurnState}
-     */
+ * Transitions to the new game turn state.
+ * @param nextState the next GameTurnState
+ */
     @Override
     public void setState(GameTurnState nextState) {
         this.currentState = nextState;
     }
 
     /**
-     * Callback triggered when a move is successfully applied to the board.
-     *
-     * @param move  the applied {@link Move}
-     * @param state updated game state
-     */
+ * Callback triggered when a move is successfully applied to the board.
+ * @param move  the applied Move
+ * @param state updated game state
+ */
     @Override
     public void onMovePlayed(Move move, GameState state) {
         // Output confirmation and refresh board
@@ -144,11 +141,9 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Callback triggered when the terminal win condition is met.
-     * Persists match metrics to the database and logs completion.
-     *
-     * @param state final game state with winner recorded
-     */
+ * Callback triggered when the terminal win condition is met.
+ * @param state final game state with winner recorded
+ */
     @Override
     public void onGameOver(GameState state) {
         out.println("\n*******************************************************");
@@ -161,10 +156,9 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Displays the current board state and header status.
-     *
-     * @param state the game state
-     */
+ * Displays the current board state and header status.
+ * @param state the game state
+ */
     @Override
     public void showBoard(GameState state) {
         out.println("\n--- [" + currentState.getStatusLabel() + "] Turn " + (state.getTotalMoves() + 1) + " ---");
@@ -172,31 +166,28 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Displays an informational message to the console.
-     *
-     * @param message the text to display
-     */
+ * Displays an informational message to the console.
+ * @param message the text to display
+ */
     @Override
     public void showMessage(String message) {
         out.println(message);
     }
 
     /**
-     * Displays an error message to the console.
-     *
-     * @param message error text
-     */
+ * Displays an error message to the console.
+ * @param message error text
+ */
     @Override
     public void showError(String message) {
         out.println("⚠ " + message);
     }
 
     /**
-     * Reads a command line from the console input stream.
-     *
-     * @param prompt prompt message to display
-     * @return trimmed input line, or {@code null} on end of stream
-     */
+ * Reads a command line from the console input stream.
+ * @param prompt prompt message to display
+ * @return trimmed input line, or null on end of stream
+ */
     @Override
     public String readCommand(String prompt) {
         out.print(prompt);
@@ -207,10 +198,9 @@ public class GameSession implements TurnContext {
     }
 
     /**
-     * Returns the underlying {@link GameState} for testing purposes.
-     *
-     * @return active game state
-     */
+ * Returns the underlying GameState for testing purposes.
+ * @return active game state
+ */
     public GameState getGameState() {
         return gameState;
     }

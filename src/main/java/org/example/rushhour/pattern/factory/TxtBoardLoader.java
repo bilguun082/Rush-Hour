@@ -9,58 +9,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <strong>Factory Method Pattern</strong> — Concrete loader that reads a board
- * configuration from a plain-text ({@code .txt}) file.
- *
- * <h3>File format</h3>
- * The text file consists of header lines followed by one vehicle per line:
- * <pre>
- * rows=6
- * cols=12
- * # id  row  col  orientation  length  target
- * A     1    9    H            2       true
- * B     1    0    H            2       true
- * C     0    0    H            2       false
- * </pre>
- *
- * <ul>
- *   <li>Lines starting with {@code #} are comments and are ignored.</li>
- *   <li>{@code rows=} and {@code cols=} header lines set board dimensions
- *       (default 6×12 if absent).</li>
- *   <li>{@code H} = HORIZONTAL, {@code V} = VERTICAL.</li>
- *   <li>All coordinates are zero-indexed internally.</li>
- * </ul>
- *
- * <p>Falls back to {@link DefaultBoardLoader} if the file cannot be found or parsed.
+ * Factory Method Pattern - Concrete loader that reads a board configuration from a plain-text (.
  */
 public class TxtBoardLoader extends BoardLoader {
 
-    /** Classpath-relative or absolute path to the text file. */
-    private final String resourcePath;
-
-    // -------------------------------------------------------------------------
-    // Constructor
-    // -------------------------------------------------------------------------
-
     /**
-     * Creates a text loader for the given classpath resource path.
-     *
-     * @param resourcePath path to the {@code .txt} file (classpath-relative)
-     */
+ * Classpath-relative or absolute path to the text file.
+ */
+    private final String resourcePath;
+    // Constructor
+    /**
+ * Creates a text loader for the given classpath resource path.
+ * @param resourcePath path to the .txt file (classpath-relative)
+ */
     public TxtBoardLoader(String resourcePath) {
         this.resourcePath = resourcePath;
     }
-
-    // -------------------------------------------------------------------------
     // BoardLoader
-    // -------------------------------------------------------------------------
-
     /**
-     * Loads the board from the text file, or falls back to the default board
-     * if the resource is missing or contains a parse error.
-     *
-     * @return a valid {@link Board}; never {@code null}
-     */
+ * Loads the board from the text file, or falls back to the default board if the resource is missing or contains a parse error.
+ * @return a valid Board; never null
+ */
     @Override
     public Board load() {
         InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
