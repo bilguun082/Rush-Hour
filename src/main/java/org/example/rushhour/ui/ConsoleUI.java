@@ -100,12 +100,11 @@ public class ConsoleUI {
                 case "5" -> showMatchHistory();
                 case "6" -> showSavedBoards();
                 case "7" -> showRulesAndHelp();
-                case "8" -> launchGraphicalUi();
-                case "9", "exit", "quit" -> {
+                case "8", "exit", "quit" -> {
                     out.println("\nThank you for playing Rush Hour! Goodbye.");
                     running = false;
                 }
-                default -> out.println("Invalid option. Please enter a number between 1 and 9.");
+                default -> out.println("Invalid option. Please enter a number between 1 and 8.");
             }
         }
     }
@@ -122,22 +121,7 @@ public class ConsoleUI {
         out.println("  5. View Match History (from Database)");
         out.println("  6. View Saved Boards in Database");
         out.println("  7. Game Rules & Coordinate Guide");
-        out.println("  8. Launch Modern Graphical UI (JavaFX)");
-        out.println("  9. Exit");
-    }
-
-    /**
-     * Launches the modern JavaFX Graphical User Interface in a separate window.
-     */
-    public void launchGraphicalUi() {
-        out.println("\nLaunching Modern Graphical UI (JavaFX)...");
-        try {
-            new Thread(() -> {
-                org.example.rushhour.ui.gui.RushHourGuiLauncher.main(new String[]{});
-            }).start();
-        } catch (Exception e) {
-            out.println("Could not launch Graphical UI: " + e.getMessage());
-        }
+        out.println("  8. Exit");
     }
 
     /**
