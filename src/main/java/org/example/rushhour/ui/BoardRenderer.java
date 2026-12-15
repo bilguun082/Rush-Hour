@@ -55,14 +55,14 @@ public class BoardRenderer {
         }
 
         // Header: column letters
-        sb.append("             "); // offset for left margin / exit B label
+        sb.append("               "); // 14 spaces + 1 for '|'
         for (int c = 0; c < cols; c++) {
             sb.append(" ").append(CoordinateParser.columnToLetter(c)).append(" ");
         }
         sb.append("\n");
 
         // Top border
-        sb.append("            +");
+        sb.append("              +");
         for (int c = 0; c < cols; c++) {
             sb.append("---");
         }
@@ -100,7 +100,7 @@ public class BoardRenderer {
         }
 
         // Bottom border
-        sb.append("            +");
+        sb.append("              +");
         for (int c = 0; c < cols; c++) {
             sb.append("---");
         }
