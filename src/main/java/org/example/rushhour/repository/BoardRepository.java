@@ -9,20 +9,16 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Repository for saving and loading named board configurations in the H2 database.
- */
+// Repository for saving and loading named board configurations in the H2 database.
 public class BoardRepository {
 
     private final GameLogger log = GameLogger.getInstance();
     private final Gson gson = new Gson();
     // Write
-    /**
- * Saves a board configuration under the given name.
- * @param name  unique display name for the board (must not be null)
- * @param board the board to persist (must not be null)
- * @return true if the save succeeded
- */
+    // Saves a board configuration under the given name.
+    // @param name  unique display name for the board (must not be null)
+    // @param board the board to persist (must not be null)
+    // @return true if the save succeeded
     public boolean saveBoard(String name, Board board) {
         String sql = """
                 MERGE INTO boards (name, rows, cols, config_json)
@@ -49,11 +45,9 @@ public class BoardRepository {
         }
     }
     // Read
-    /**
- * Loads a board configuration by its saved name.
- * @param name the name used when the board was saved
- * @return the reconstructed Board, or null if not found
- */
+    // Loads a board configuration by its saved name.
+    // @param name the name used when the board was saved
+    // @return the reconstructed Board, or null if not found
     public Board loadBoard(String name) {
         String sql = "SELECT rows, cols, config_json FROM boards WHERE name = ?";
 
@@ -76,10 +70,8 @@ public class BoardRepository {
         }
     }
 
-    /**
- * Returns the names of all saved board configurations, ordered alphabetically.
- * @return list of board names; empty if none have been saved
- */
+    // Returns the names of all saved board configurations, ordered alphabetically.
+    // @return list of board names; empty if none have been saved
     public List<String> listBoardNames() {
         String sql = "SELECT name FROM boards ORDER BY name";
         List<String> names = new ArrayList<>();
@@ -96,11 +88,9 @@ public class BoardRepository {
         return names;
     }
 
-    /**
- * Deletes the board configuration with the given name.
- * @param name the name of the board to delete
- * @return true if a board was found and deleted
- */
+    // Deletes the board configuration with the given name.
+    // @param name the name of the board to delete
+    // @return true if a board was found and deleted
     public boolean deleteBoard(String name) {
         String sql = "DELETE FROM boards WHERE name = ?";
         try (Connection conn = DatabaseManager.getConnection();
@@ -118,11 +108,9 @@ public class BoardRepository {
         }
     }
     // JSON serialization helpers
-    /**
- * Serializes a board's vehicle list to a JSON string.
- * @param board the board to serialize
- * @return JSON string representation
- */
+    // Serializes a board's vehicle list to a JSON string.
+    // @param board the board to serialize
+    // @return JSON string representation
     private String toJson(Board board) {
         JsonObject root = new JsonObject();
         JsonArray arr   = new JsonArray();
@@ -140,13 +128,11 @@ public class BoardRepository {
         return gson.toJson(root);
     }
 
-    /**
- * Deserializes a board from a JSON string and given dimensions.
- * @param json the JSON string produced by .toJson(Board)
- * @param rows number of rows (N)
- * @param cols number of columns (M)
- * @return the reconstructed Board
- */
+    // Deserializes a board from a JSON string and given dimensions.
+    // @param json the JSON string produced by .toJson(Board)
+    // @param rows number of rows (N)
+    // @param cols number of columns (M)
+    // @return the reconstructed Board
     private Board fromJson(String json, int rows, int cols) {
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         JsonArray  arr  = root.getAsJsonArray("vehicles");

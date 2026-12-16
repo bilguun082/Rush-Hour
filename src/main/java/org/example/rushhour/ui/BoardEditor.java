@@ -13,42 +13,28 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
-/**
- * Interactive command-line 2-person game board editor.
- */
+// Interactive command-line 2-person game board editor.
 public class BoardEditor {
 
-    /**
- * Current board being constructed or edited.
- */
+    // Current board being constructed or edited.
     private Board currentBoard;
 
-    /**
- * Repository for saving and loading boards in the relational database.
- */
+    // Repository for saving and loading boards in the relational database.
     private final BoardRepository repository;
 
-    /**
- * Renderer for displaying boards in the terminal.
- */
+    // Renderer for displaying boards in the terminal.
     private final BoardRenderer renderer;
 
-    /**
- * Input scanner for user commands.
- */
+    // Input scanner for user commands.
     private final Scanner scanner;
 
-    /**
- * Output stream for displaying messages.
- */
+    // Output stream for displaying messages.
     private final PrintStream out;
 
-    /**
- * Constructs a BoardEditor with specified dependencies.
- * @param repository database repository for board persistence
- * @param scanner    input scanner
- * @param out        output stream
- */
+    // Constructs a BoardEditor with specified dependencies.
+    // @param repository database repository for board persistence
+    // @param scanner    input scanner
+    // @param out        output stream
     public BoardEditor(BoardRepository repository, Scanner scanner, PrintStream out) {
         this.repository = repository;
         this.scanner = scanner;
@@ -58,25 +44,19 @@ public class BoardEditor {
         this.currentBoard = BoardLoaderFactory.createDefault().load();
     }
 
-    /**
- * Returns the currently active board in the editor.
- * @return active Board
- */
+    // Returns the currently active board in the editor.
+    // @return active Board
     public Board getCurrentBoard() {
         return currentBoard;
     }
 
-    /**
- * Sets the active board in the editor.
- * @param board new board to edit
- */
+    // Sets the active board in the editor.
+    // @param board new board to edit
     public void setCurrentBoard(Board board) {
         this.currentBoard = board;
     }
 
-    /**
- * Runs the interactive command loop for the board editor.
- */
+    // Runs the interactive command loop for the board editor.
     public void run() {
         out.println("\n=======================================================");
         out.println("            RUSH HOUR 2-PERSON BOARD EDITOR            ");
@@ -110,9 +90,7 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Prints the editor action menu to the output stream.
- */
+    // Prints the editor action menu to the output stream.
     private void printEditorMenu() {
         out.println("\nOptions:");
         out.println("  1. Display current board");
@@ -127,17 +105,13 @@ public class BoardEditor {
         out.println("  0. Back to Main Menu");
     }
 
-    /**
- * Displays the current board and vehicle legend.
- */
+    // Displays the current board and vehicle legend.
     public void showBoard() {
         out.println("\n--- Current Board State (" + currentBoard.getRows() + "x" + currentBoard.getCols() + ") ---");
         renderer.render(currentBoard, out);
     }
 
-    /**
- * Prompts the user for dimensions and initializes a new empty NxM board.
- */
+    // Prompts the user for dimensions and initializes a new empty NxM board.
     public void createNewBoard() {
         out.println("\n--- Create New Board ---");
         out.print("Enter number of rows (N, default 6): ");
@@ -158,9 +132,7 @@ public class BoardEditor {
         showBoard();
     }
 
-    /**
- * Prompts the user to add a vehicle to the current board.
- */
+    // Prompts the user to add a vehicle to the current board.
     public void addVehiclePrompt() {
         out.println("\n--- Add Vehicle ---");
         out.print("Vehicle ID (A=Hero Car A, B=Hero Car B, or 1-9, C-Z): ");
@@ -223,9 +195,7 @@ public class BoardEditor {
         showBoard();
     }
 
-    /**
- * Prompts the user to remove a vehicle by ID.
- */
+    // Prompts the user to remove a vehicle by ID.
     public void removeVehiclePrompt() {
         out.println("\n--- Remove Vehicle ---");
         out.print("Enter ID of vehicle to remove: ");
@@ -242,10 +212,8 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Validates the active board against game rules and prints diagnostic messages.
- * @return true if the board is valid and ready for gameplay
- */
+    // Validates the active board against game rules and prints diagnostic messages.
+    // @return true if the board is valid and ready for gameplay
     public boolean validateCurrentBoard() {
         out.println("\n--- Validating Board ---");
         List<String> errors = currentBoard.validate();
@@ -261,9 +229,7 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Saves the current board into the relational database under a user-defined name.
- */
+    // Saves the current board into the relational database under a user-defined name.
     public void saveBoardToDatabase() {
         out.println("\n--- Save Board to Database ---");
         if (!validateCurrentBoard()) {
@@ -290,9 +256,7 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Loads a named board layout from the relational database into the editor.
- */
+    // Loads a named board layout from the relational database into the editor.
     public void loadBoardFromDatabase() {
         out.println("\n--- Load Board from Database ---");
         List<String> names = repository.listBoardNames();
@@ -326,9 +290,7 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Lists all saved board layout names currently in the database.
- */
+    // Lists all saved board layout names currently in the database.
     public void listSavedBoards() {
         out.println("\n--- Stored Boards in Database ---");
         List<String> names = repository.listBoardNames();
@@ -341,9 +303,7 @@ public class BoardEditor {
         }
     }
 
-    /**
- * Resets the active board to the default 6x12 layout.
- */
+    // Resets the active board to the default 6x12 layout.
     public void resetToDefault() {
         this.currentBoard = BoardLoaderFactory.createDefault().load();
         out.println("Board reset to default layout.");

@@ -15,9 +15,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Tests for the State pattern turn sequencing and GameState transitions.
- */
+// Tests for the State pattern turn sequencing and GameState transitions.
 class TurnAndStateTest {
 
     private GameState        gameState;

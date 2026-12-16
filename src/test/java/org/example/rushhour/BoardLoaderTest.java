@@ -10,10 +10,8 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Unit tests for the Factory Method pattern implementations:
- * {@link DefaultBoardLoader}, {@link JsonBoardLoader}, {@link TxtBoardLoader}, and {@link BoardLoaderFactory}.
- */
+// Unit tests for the Factory Method pattern implementations:
+// {@link DefaultBoardLoader}, {@link JsonBoardLoader}, {@link TxtBoardLoader}, and {@link BoardLoaderFactory}.
 class BoardLoaderTest {
 
     @Test

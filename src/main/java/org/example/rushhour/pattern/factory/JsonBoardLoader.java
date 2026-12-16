@@ -8,28 +8,20 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Factory Method Pattern - Concrete loader that reads a board configuration from a JSON resource file on the classpath.
- */
+// Factory Method Pattern - Concrete loader that reads a board configuration from a JSON resource file on the classpath.
 public class JsonBoardLoader extends BoardLoader {
 
-    /**
- * Classpath-relative path to the JSON resource, e.
- */
+    // Classpath-relative path to the JSON resource, e.
     private final String resourcePath;
     // Constructor
-    /**
- * Creates a JSON loader for the given classpath resource.
- * @param resourcePath path to the JSON file relative to the classpath root
- */
+    // Creates a JSON loader for the given classpath resource.
+    // @param resourcePath path to the JSON file relative to the classpath root
     public JsonBoardLoader(String resourcePath) {
         this.resourcePath = resourcePath;
     }
     // BoardLoader
-    /**
- * Loads the board from the JSON resource, or falls back to the default board if the resource is missing or malformed.
- * @return a valid Board; never null
- */
+    // Loads the board from the JSON resource, or falls back to the default board if the resource is missing or malformed.
+    // @return a valid Board; never null
     @Override
     public Board load() {
         InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
