@@ -11,10 +11,7 @@ import java.util.Optional;
 // Parses user command-line strings into domain Move instances.
 public class MoveParser {
 
-    // The most recent raw string received for parsing.
     private String lastRawInput;
-
-    // The error explanation if the most recent parsing attempt failed.
     private String lastError;
 
     // Constructs a new MoveParser with empty initial state.
@@ -23,10 +20,6 @@ public class MoveParser {
         this.lastError = null;
     }
 
-    // Parses a raw text line against the active game Board.
-    // @param input the user's input line
-    // @param board the active board used to look up vehicle orientations and bounds
-    // @return a valid Move object, or null if parsing failed
     public Move parse(String input, Board board) {
         this.lastRawInput = input;
         this.lastError = null;
@@ -53,11 +46,6 @@ public class MoveParser {
     }
 
     // Parses the directional format: identifier/coordinate, direction keyword, and step count.
-    // @param targetToken vehicle id or cell coordinate
-    // @param dirToken    direction string ('left', 'right', 'up', 'down', 'l', 'r', 'u', 'd')
-    // @param stepToken   positive integer step count
-    // @param board       active board for vehicle resolution
-    // @return constructed Move, or null if invalid
     private Move parseDirectionalFormat(String targetToken, String dirToken, String stepToken, Board board) {
         Vehicle vehicle = resolveVehicle(targetToken, board);
         if (vehicle == null) {
@@ -84,11 +72,7 @@ public class MoveParser {
         return new Move(vehicle, delta);
     }
 
-    // Parses the signed delta format: identifier and signed integer (e.
-    // @param idToken    vehicle id
-    // @param deltaToken signed delta string
-    // @param board      active board for vehicle resolution
-    // @return constructed Move, or null if invalid
+    // Parses the signed delta format: identifier and signed integer
     private Move parseSignedDeltaFormat(String idToken, String deltaToken, Board board) {
         Vehicle vehicle = resolveVehicle(idToken, board);
         if (vehicle == null) {
@@ -111,9 +95,6 @@ public class MoveParser {
     }
 
     // Resolves a token to a Vehicle on the board, checking both direct ID lookup and coordinate-based occupancy lookup.
-    // @param token vehicle ID (e.g. 'A', '1') or coordinate (e.g. 'b2')
-    // @param board board containing vehicles
-    // @return the resolved Vehicle, or null if not found
     private Vehicle resolveVehicle(String token, Board board) {
         // Try lookup by vehicle ID (single character)
         if (token.length() == 1) {
@@ -149,10 +130,6 @@ public class MoveParser {
     }
 
     // Computes the signed integer delta based on the vehicle's orientation and requested direction.
-    // @param v     the vehicle
-    // @param dir   direction keyword in lowercase ('right', 'r', 'left', 'l', 'up', 'u', 'down', 'd')
-    // @param steps absolute step count
-    // @return signed delta, or null if direction is incompatible with orientation
     private Integer computeDelta(Vehicle v, String dir, int steps) {
         boolean isHorizontal = v.getOrientation() == Orientation.HORIZONTAL;
 
@@ -180,14 +157,11 @@ public class MoveParser {
         return null;
     }
 
-    // Returns the explanation of the most recent parsing failure.
-    // @return error description string, or null if no error occurred
     public String getLastError() {
         return lastError;
     }
 
     // Returns the raw input string passed into the most recent call to.
-    // @return raw input string, or null if parse has not been called
     public String getLastRawInput() {
         return lastRawInput;
     }

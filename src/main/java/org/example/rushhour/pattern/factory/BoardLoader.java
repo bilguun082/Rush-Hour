@@ -6,6 +6,5 @@ import org.example.rushhour.model.Board;
 public abstract class BoardLoader {
 
     // Loads and returns a fully-initialised Board ready for play.
-    // @return a valid, playable Board
     public abstract Board load();
 }

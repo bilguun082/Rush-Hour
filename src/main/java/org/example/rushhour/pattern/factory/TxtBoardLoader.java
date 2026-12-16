@@ -15,13 +15,11 @@ public class TxtBoardLoader extends BoardLoader {
     private final String resourcePath;
     // Constructor
     // Creates a text loader for the given classpath resource path.
-    // @param resourcePath path to the .txt file (classpath-relative)
     public TxtBoardLoader(String resourcePath) {
         this.resourcePath = resourcePath;
     }
+
     // BoardLoader
-    // Loads the board from the text file, or falls back to the default board if the resource is missing or contains a parse error.
-    // @return a valid Board; never null
     @Override
     public Board load() {
         InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);

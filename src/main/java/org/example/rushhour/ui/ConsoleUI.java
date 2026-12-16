@@ -15,16 +15,9 @@ import java.util.Scanner;
 // Main command-line application interface for the two-player Rush Hour game and board editor.
 public class ConsoleUI {
 
-    // Database repository for match result records.
     private final GameResultRepository resultRepository;
-
-    // Database repository for saved board configurations.
     private final BoardRepository boardRepository;
-
-    // Input scanner for user commands.
     private final Scanner scanner;
-
-    // Output print stream.
     private final PrintStream out;
 
     // Constructs a ConsoleUI instance with default repositories, input, and output streams.
@@ -33,10 +26,6 @@ public class ConsoleUI {
     }
 
     // Constructs a ConsoleUI with custom repositories and streams (enables testability).
-    // @param resultRepository game result repository
-    // @param boardRepository  board repository
-    // @param scanner          input scanner
-    // @param out              output stream
     public ConsoleUI(GameResultRepository resultRepository, BoardRepository boardRepository,
                      Scanner scanner, PrintStream out) {
         this.resultRepository = resultRepository;
@@ -46,7 +35,6 @@ public class ConsoleUI {
     }
 
     // Main application entry point.
-    // @param args command-line arguments (optional)
     public static void main(String[] args) {
         ConsoleUI app = new ConsoleUI();
         try {

@@ -15,7 +15,6 @@ public class GameResultRepository {
     private final GameLogger log = GameLogger.getInstance();
     // Write operations
     // Persists the result of a completed game to the database.
-    // @param state the completed GameState; winner must be set
     public void saveResult(GameState state) {
         String sql = """
                 INSERT INTO game_results
@@ -44,8 +43,6 @@ public class GameResultRepository {
     }
     // Read operations
     // Returns the limit most recently completed games, newest first.
-    // @param limit maximum number of records to return
-    // @return list of game result DTOs; empty if no games have been played
     public List<GameResult> getRecentGames(int limit) {
         String sql = """
                 SELECT id, played_at, board_name, board_rows, board_cols,
@@ -82,14 +79,6 @@ public class GameResultRepository {
     }
     // Inner DTO
     // Immutable data-transfer object representing one row from game_results.
-    // @param id              auto-generated row id
-    // @param playedAt        timestamp of when the game was played
-    // @param boardName       name of the board configuration, or null
-    // @param boardRows       number of rows on the board (N)
-    // @param boardCols       number of columns on the board (M)
-    // @param winner          display name of the winning player
-    // @param totalMoves      number of turns played
-    // @param durationSeconds wall-clock game duration in seconds
     public record GameResult(
             int id,
             LocalDateTime playedAt,

@@ -21,31 +21,14 @@ public class GameSession implements TurnContext {
 
     // The runtime state of the current match.
     private final GameState gameState;
-
-    // Currently active turn state in the State pattern.
     private GameTurnState currentState;
-
-    // Renderer for displaying board states in the terminal.
     private final BoardRenderer renderer;
-
-    // Database repository for match history persistence.
     private final GameResultRepository resultRepository;
-
-    // Logger instance for match events.
     private final GameLogger logger;
-
-    // Input scanner for receiving user move commands.
     private final Scanner scanner;
-
-    // Output stream for displaying board and feedback.
     private final PrintStream out;
 
     // Constructs a new GameSession with board, board title, input scanner, and output stream.
-    // @param board            the initial Board configuration
-    // @param boardName        display name of the board layout
-    // @param resultRepository repository for database persistence
-    // @param scanner          input scanner
-    // @param out              output stream
     public GameSession(Board board, String boardName, GameResultRepository resultRepository,
                        Scanner scanner, PrintStream out) {
         this.resultRepository = resultRepository;
@@ -100,15 +83,12 @@ public class GameSession implements TurnContext {
     }
 
     // Transitions to the new game turn state.
-    // @param nextState the next GameTurnState
     @Override
     public void setState(GameTurnState nextState) {
         this.currentState = nextState;
     }
 
     // Callback triggered when a move is successfully applied to the board.
-    // @param move  the applied Move
-    // @param state updated game state
     @Override
     public void onMovePlayed(Move move, GameState state) {
         // Output confirmation and refresh board
@@ -117,7 +97,6 @@ public class GameSession implements TurnContext {
     }
 
     // Callback triggered when the terminal win condition is met.
-    // @param state final game state with winner recorded
     @Override
     public void onGameOver(GameState state) {
         out.println("\n*******************************************************");
@@ -130,7 +109,6 @@ public class GameSession implements TurnContext {
     }
 
     // Displays the current board state and header status.
-    // @param state the game state
     @Override
     public void showBoard(GameState state) {
         out.println("\n--- [" + currentState.getStatusLabel() + "] Turn " + (state.getTotalMoves() + 1) + " ---");
@@ -138,22 +116,18 @@ public class GameSession implements TurnContext {
     }
 
     // Displays an informational message to the console.
-    // @param message the text to display
     @Override
     public void showMessage(String message) {
         out.println(message);
     }
 
     // Displays an error message to the console.
-    // @param message error text
     @Override
     public void showError(String message) {
         out.println("⚠ " + message);
     }
 
     // Reads a command line from the console input stream.
-    // @param prompt prompt message to display
-    // @return trimmed input line, or null on end of stream
     @Override
     public String readCommand(String prompt) {
         out.print(prompt);
@@ -164,7 +138,6 @@ public class GameSession implements TurnContext {
     }
 
     // Returns the underlying GameState for testing purposes.
-    // @return active game state
     public GameState getGameState() {
         return gameState;
     }

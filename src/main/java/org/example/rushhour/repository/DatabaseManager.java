@@ -15,10 +15,9 @@ public class DatabaseManager {
 
     // Private constructor - utility class.
     private DatabaseManager() { }
+
     // Connection management
     // Returns the shared JDBC Connection, creating and initialising it on the first call.
-    // @return the open database connection
-    // @throws SQLException if the connection cannot be established
     public static synchronized Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
             try {
@@ -33,8 +32,6 @@ public class DatabaseManager {
     }
 
     // Creates all required tables if they do not already exist.
-    // @param conn the active database connection
-    // @throws SQLException if DDL execution fails
     private static void initSchema(Connection conn) throws SQLException {
         try (Statement stmt = conn.createStatement()) {
             // Game results table — one row per completed game

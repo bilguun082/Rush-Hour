@@ -16,25 +16,13 @@ import java.util.Scanner;
 // Interactive command-line 2-person game board editor.
 public class BoardEditor {
 
-    // Current board being constructed or edited.
     private Board currentBoard;
-
-    // Repository for saving and loading boards in the relational database.
     private final BoardRepository repository;
-
-    // Renderer for displaying boards in the terminal.
     private final BoardRenderer renderer;
-
-    // Input scanner for user commands.
     private final Scanner scanner;
-
-    // Output stream for displaying messages.
     private final PrintStream out;
 
     // Constructs a BoardEditor with specified dependencies.
-    // @param repository database repository for board persistence
-    // @param scanner    input scanner
-    // @param out        output stream
     public BoardEditor(BoardRepository repository, Scanner scanner, PrintStream out) {
         this.repository = repository;
         this.scanner = scanner;
@@ -45,13 +33,11 @@ public class BoardEditor {
     }
 
     // Returns the currently active board in the editor.
-    // @return active Board
     public Board getCurrentBoard() {
         return currentBoard;
     }
 
     // Sets the active board in the editor.
-    // @param board new board to edit
     public void setCurrentBoard(Board board) {
         this.currentBoard = board;
     }
@@ -213,7 +199,6 @@ public class BoardEditor {
     }
 
     // Validates the active board against game rules and prints diagnostic messages.
-    // @return true if the board is valid and ready for gameplay
     public boolean validateCurrentBoard() {
         out.println("\n--- Validating Board ---");
         List<String> errors = currentBoard.validate();

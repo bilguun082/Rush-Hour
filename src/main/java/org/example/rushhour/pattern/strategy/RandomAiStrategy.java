@@ -16,8 +16,6 @@ public class RandomAiStrategy implements MoveStrategy {
     private final RandomAiEngine engine = new RandomAiEngine();
     // MoveStrategy
     // Generates all legal moves for the current board state and picks one at random.
-    // @param state the current game state
-    // @return one randomly selected legal Move, or null if the AI has no legal moves available (completely locked board - extremely rare)
     @Override
     public Move selectMove(GameState state) {
         try {

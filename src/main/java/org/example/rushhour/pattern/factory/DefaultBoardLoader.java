@@ -9,7 +9,6 @@ import java.util.List;
 public class DefaultBoardLoader extends BoardLoader {
 
     // Builds and returns the default 6×12 Rush Hour board.
-    // @return the hardcoded default Board
     @Override
     public Board load() {
         List<Vehicle> vehicles = new ArrayList<>();
