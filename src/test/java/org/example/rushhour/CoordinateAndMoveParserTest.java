@@ -9,9 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Exhaustive unit tests for {@link CoordinateParser} and {@link MoveParser}.
- */
+// Exhaustive unit tests for {@link CoordinateParser} and {@link MoveParser}.
 class CoordinateAndMoveParserTest {
 
     private Board board;

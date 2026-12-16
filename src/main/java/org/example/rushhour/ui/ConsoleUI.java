@@ -12,45 +12,31 @@ import java.io.PrintStream;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Main command-line application interface for the two-player Rush Hour game and board editor.
- */
+// Main command-line application interface for the two-player Rush Hour game and board editor.
 public class ConsoleUI {
 
-    /**
- * Database repository for match result records.
- */
+    // Database repository for match result records.
     private final GameResultRepository resultRepository;
 
-    /**
- * Database repository for saved board configurations.
- */
+    // Database repository for saved board configurations.
     private final BoardRepository boardRepository;
 
-    /**
- * Input scanner for user commands.
- */
+    // Input scanner for user commands.
     private final Scanner scanner;
 
-    /**
- * Output print stream.
- */
+    // Output print stream.
     private final PrintStream out;
 
-    /**
- * Constructs a ConsoleUI instance with default repositories, input, and output streams.
- */
+    // Constructs a ConsoleUI instance with default repositories, input, and output streams.
     public ConsoleUI() {
         this(new GameResultRepository(), new BoardRepository(), new Scanner(System.in), System.out);
     }
 
-    /**
- * Constructs a ConsoleUI with custom repositories and streams (enables testability).
- * @param resultRepository game result repository
- * @param boardRepository  board repository
- * @param scanner          input scanner
- * @param out              output stream
- */
+    // Constructs a ConsoleUI with custom repositories and streams (enables testability).
+    // @param resultRepository game result repository
+    // @param boardRepository  board repository
+    // @param scanner          input scanner
+    // @param out              output stream
     public ConsoleUI(GameResultRepository resultRepository, BoardRepository boardRepository,
                      Scanner scanner, PrintStream out) {
         this.resultRepository = resultRepository;
@@ -59,10 +45,8 @@ public class ConsoleUI {
         this.out = out;
     }
 
-    /**
- * Main application entry point.
- * @param args command-line arguments (optional)
- */
+    // Main application entry point.
+    // @param args command-line arguments (optional)
     public static void main(String[] args) {
         ConsoleUI app = new ConsoleUI();
         try {
@@ -72,9 +56,7 @@ public class ConsoleUI {
         }
     }
 
-    /**
- * Executes the top-level main menu loop until the user exits.
- */
+    // Executes the top-level main menu loop until the user exits.
     public void run() {
         out.println("======================================================================");
         out.println("                 TWO-PLAYER RUSH HOUR: NxM EDITION                    ");
@@ -107,9 +89,7 @@ public class ConsoleUI {
         }
     }
 
-    /**
- * Prints the primary application menu options.
- */
+    // Prints the primary application menu options.
     private void printMainMenu() {
         out.println("\n--- MAIN MENU ---");
         out.println("  1. Quick Play (Default Board: 6x12)");
@@ -122,18 +102,14 @@ public class ConsoleUI {
         out.println("  8. Exit");
     }
 
-    /**
- * Launches a game on the hardcoded or classpath default board layout.
- */
+    // Launches a game on the hardcoded or classpath default board layout.
     public void playDefaultBoard() {
         Board board = BoardLoaderFactory.create().load();
         GameSession session = new GameSession(board, "default", resultRepository, scanner, out);
         session.play();
     }
 
-    /**
- * Prompts the user for a file path (.
- */
+    // Prompts the user for a file path (.
     public void playFromFile() {
         out.print("\nEnter file path (.json or .txt): ");
         String path = scanner.nextLine().trim();
@@ -161,9 +137,7 @@ public class ConsoleUI {
         session.play();
     }
 
-    /**
- * Prompts the user to pick a saved board from the database and launches a game session.
- */
+    // Prompts the user to pick a saved board from the database and launches a game session.
     public void playFromDatabase() {
         List<String> names = boardRepository.listBoardNames();
         if (names.isEmpty()) {
@@ -202,17 +176,13 @@ public class ConsoleUI {
         session.play();
     }
 
-    /**
- * Opens the interactive board editor for creating and saving boards.
- */
+    // Opens the interactive board editor for creating and saving boards.
     public void openBoardEditor() {
         BoardEditor editor = new BoardEditor(boardRepository, scanner, out);
         editor.run();
     }
 
-    /**
- * Queries and displays recent match records from the relational database.
- */
+    // Queries and displays recent match records from the relational database.
     public void showMatchHistory() {
         out.println("\n--- Match History (Recent Games from Database) ---");
         var results = resultRepository.getRecentGames(10);
@@ -228,9 +198,7 @@ public class ConsoleUI {
         }
     }
 
-    /**
- * Lists all board layouts stored in the relational database.
- */
+    // Lists all board layouts stored in the relational database.
     public void showSavedBoards() {
         out.println("\n--- Saved Boards in Database ---");
         List<String> names = boardRepository.listBoardNames();
@@ -245,9 +213,7 @@ public class ConsoleUI {
         }
     }
 
-    /**
- * Displays a thorough guide to the game rules, sliding block mechanics, and coordinate format.
- */
+    // Displays a thorough guide to the game rules, sliding block mechanics, and coordinate format.
     public void showRulesAndHelp() {
         out.println("\n======================================================================");
         out.println("                      RUSH HOUR 2-PERSON RULES                        ");

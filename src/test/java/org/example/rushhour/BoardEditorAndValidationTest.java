@@ -12,9 +12,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Exhaustive unit tests for Board business logic and the Board Editor validation rules.
- */
+// Exhaustive unit tests for Board business logic and the Board Editor validation rules.
 class BoardEditorAndValidationTest {
 
     private BoardRepository boardRepository;

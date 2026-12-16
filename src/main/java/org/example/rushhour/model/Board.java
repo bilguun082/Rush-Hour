@@ -2,56 +2,38 @@ package org.example.rushhour.model;
 
 import java.util.*;
 
-/**
- * The central domain object: an N×M Rush Hour board shared by both players.
- */
+// The central domain object: an N×M Rush Hour board shared by both players.
 public class Board {
     // Constants & defaults
-    /**
- * Default number of rows for a standard two-player game.
- */
+    // Default number of rows for a standard two-player game.
     public static final int DEFAULT_ROWS = 6;
 
-    /**
- * Default number of columns for a standard two-player game.
- */
+    // Default number of columns for a standard two-player game.
     public static final int DEFAULT_COLS = 12;
     // Fields
-    /**
- * Number of rows on this board.
- */
+    // Number of rows on this board.
     private final int rows;
 
-    /**
- * Number of columns on this board.
- */
+    // Number of columns on this board.
     private final int cols;
 
-    /**
- * Mutable list of all vehicles currently on the board.
- */
+    // Mutable list of all vehicles currently on the board.
     private final List<Vehicle> vehicles;
 
-    /**
- * Fast occupancy lookup: grid[row][col] holds the vehicle id, or '\0' if the cell is empty.
- */
+    // Fast occupancy lookup: grid[row][col] holds the vehicle id, or '\0' if the cell is empty.
     private final char[][] grid;
     // Constructors
-    /**
- * Creates a default 6×12 board with the given vehicles.
- * @param vehicles initial list of vehicles (must not be null)
- */
+    // Creates a default 6×12 board with the given vehicles.
+    // @param vehicles initial list of vehicles (must not be null)
     public Board(List<Vehicle> vehicles) {
         this(vehicles, DEFAULT_ROWS, DEFAULT_COLS);
     }
 
-    /**
- * Creates an N×M board with the given vehicles.
- * @param vehicles list of vehicles to place on the board (must not be null)
- * @param rows     number of rows (N, must be &ge; 1)
- * @param cols     number of columns (M, must be &ge; 1)
- * @throws IllegalArgumentException if rows or cols < 1
- */
+    // Creates an N×M board with the given vehicles.
+    // @param vehicles list of vehicles to place on the board (must not be null)
+    // @param rows     number of rows (N, must be &ge; 1)
+    // @param cols     number of columns (M, must be &ge; 1)
+    // @throws IllegalArgumentException if rows or cols < 1
     public Board(List<Vehicle> vehicles, int rows, int cols) {
         if (rows < 1) throw new IllegalArgumentException("rows must be >= 1");
         if (cols < 1) throw new IllegalArgumentException("cols must be >= 1");
@@ -62,9 +44,7 @@ public class Board {
         rebuildGrid();
     }
 
-    /**
- * Private deep-copy constructor used by.
- */
+    // Private deep-copy constructor used by.
     private Board(Board other) {
         this.rows     = other.rows;
         this.cols     = other.cols;
@@ -74,9 +54,7 @@ public class Board {
         rebuildGrid();
     }
     // Grid management
-    /**
- * Rebuilds the occupancy grid from the current list of vehicles.
- */
+    // Rebuilds the occupancy grid from the current list of vehicles.
     private void rebuildGrid() {
         for (char[] row : grid) Arrays.fill(row, '\0');
         for (Vehicle v : vehicles) {
@@ -88,12 +66,10 @@ public class Board {
         }
     }
     // Move validation — ray-cast collision check
-    /**
- * Returns true if the given vehicle can legally slide by delta steps along its orientation axis.
- * @param vehicle the vehicle to move (must belong to this board)
- * @param delta   signed step count (positive = right/down, negative = left/up); passing 0 always returns false
- * @return true if the move is legal
- */
+    // Returns true if the given vehicle can legally slide by delta steps along its orientation axis.
+    // @param vehicle the vehicle to move (must belong to this board)
+    // @param delta   signed step count (positive = right/down, negative = left/up); passing 0 always returns false
+    // @return true if the move is legal
     public boolean canMove(Vehicle vehicle, int delta) {
         if (delta == 0) return false;
         if (vehicle.getOrientation() == Orientation.HORIZONTAL) {
@@ -103,12 +79,10 @@ public class Board {
         }
     }
 
-    /**
- * Validates a horizontal slide of delta columns.
- * @param v     horizontal vehicle
- * @param delta signed column displacement
- * @return true if the path is clear
- */
+    // Validates a horizontal slide of delta columns.
+    // @param v     horizontal vehicle
+    // @param delta signed column displacement
+    // @return true if the path is clear
     private boolean canMoveHorizontal(Vehicle v, int delta) {
         int row = v.getHeadPosition().row();
         if (delta > 0) {
@@ -127,12 +101,10 @@ public class Board {
         return true;
     }
 
-    /**
- * Validates a vertical slide of delta rows.
- * @param v     vertical vehicle
- * @param delta signed row displacement
- * @return true if the path is clear
- */
+    // Validates a vertical slide of delta rows.
+    // @param v     vertical vehicle
+    // @param delta signed row displacement
+    // @return true if the path is clear
     private boolean canMoveVertical(Vehicle v, int delta) {
         int col = v.getHeadPosition().col();
         if (delta > 0) {
@@ -151,13 +123,11 @@ public class Board {
         return true;
     }
 
-    /**
- * Determines whether cell (r, c) is passable for vehicle v.
- * @param v the vehicle attempting to enter cell (r, c)
- * @param r row index (may be out of bounds for a phantom exit)
- * @param c column index (may be out of bounds for a phantom exit)
- * @return true if the cell is passable for v
- */
+    // Determines whether cell (r, c) is passable for vehicle v.
+    // @param v the vehicle attempting to enter cell (r, c)
+    // @param r row index (may be out of bounds for a phantom exit)
+    // @param c column index (may be out of bounds for a phantom exit)
+    // @return true if the cell is passable for v
     private boolean isCellFree(Vehicle v, int r, int c) {
         // Phantom exit cells — only target cars may enter
         if (v.isTargetCar()) {
@@ -170,12 +140,10 @@ public class Board {
         return occupant == '\0' || occupant == v.getId();
     }
     // Move execution
-    /**
- * Applies the given move to the board: slides the referenced vehicle by the specified delta and rebuilds the occupancy grid.
- * @param move the move to apply (vehicle and delta)
- * @throws IllegalArgumentException if the move is illegal
- * @throws NoSuchElementException   if the move's vehicle is not on this board
- */
+    // Applies the given move to the board: slides the referenced vehicle by the specified delta and rebuilds the occupancy grid.
+    // @param move the move to apply (vehicle and delta)
+    // @throws IllegalArgumentException if the move is illegal
+    // @throws NoSuchElementException   if the move's vehicle is not on this board
     public void applyMove(Move move) {
         Vehicle v = getVehicleById(move.vehicle().getId())
                 .orElseThrow(() -> new NoSuchElementException(
@@ -187,10 +155,8 @@ public class Board {
         rebuildGrid();
     }
     // Win-condition checks
-    /**
- * Returns true if hero car 'A' has exited through the right edge.
- * @return true if player A has won
- */
+    // Returns true if hero car 'A' has exited through the right edge.
+    // @return true if player A has won
     public boolean isPlayerAWinner() {
         return vehicles.stream()
                 .filter(v -> v.getId() == 'A')
@@ -198,115 +164,89 @@ public class Board {
                             || v.getTailPosition().col() >= cols);
     }
 
-    /**
- * Returns true if hero car 'B' has exited through the left edge.
- * @return true if player B (AI) has won
- */
+    // Returns true if hero car 'B' has exited through the left edge.
+    // @return true if player B (AI) has won
     public boolean isPlayerBWinner() {
         return vehicles.stream()
                 .filter(v -> v.getId() == 'B')
                 .anyMatch(v -> v.getHeadPosition().col() < 0);
     }
     // Deep copy (for AI state exploration)
-    /**
- * Returns a completely independent deep copy of this board.
- * @return a new Board with identical but independent state
- */
+    // Returns a completely independent deep copy of this board.
+    // @return a new Board with identical but independent state
     public Board deepCopy() {
         return new Board(this);
     }
     // Vehicle management
-    /**
- * Adds a vehicle to the board and rebuilds the occupancy grid.
- * @param vehicle the vehicle to add (must not overlap with existing vehicles)
- */
+    // Adds a vehicle to the board and rebuilds the occupancy grid.
+    // @param vehicle the vehicle to add (must not overlap with existing vehicles)
     public void addVehicle(Vehicle vehicle) {
         vehicles.add(vehicle);
         rebuildGrid();
     }
 
-    /**
- * Removes the vehicle with the given id from the board and rebuilds the grid.
- * @param id the single-character id of the vehicle to remove
- * @return true if a vehicle was found and removed
- */
+    // Removes the vehicle with the given id from the board and rebuilds the grid.
+    // @param id the single-character id of the vehicle to remove
+    // @return true if a vehicle was found and removed
     public boolean removeVehicle(char id) {
         boolean removed = vehicles.removeIf(v -> v.getId() == id);
         if (removed) rebuildGrid();
         return removed;
     }
     // Accessors
-    /**
- * Returns an unmodifiable view of all vehicles on this board.
- * @return read-only list of vehicles
- */
+    // Returns an unmodifiable view of all vehicles on this board.
+    // @return read-only list of vehicles
     public List<Vehicle> getVehicles() {
         return Collections.unmodifiableList(vehicles);
     }
 
-    /**
- * Looks up a vehicle by its single-character id.
- * @param id the vehicle id to search for
- * @return an Optional containing the vehicle, or empty if not found
- */
+    // Looks up a vehicle by its single-character id.
+    // @param id the vehicle id to search for
+    // @return an Optional containing the vehicle, or empty if not found
     public Optional<Vehicle> getVehicleById(char id) {
         return vehicles.stream().filter(v -> v.getId() == id).findFirst();
     }
 
-    /**
- * Returns the occupant id at cell (row, col), or '\0' if empty.
- * @param row zero-indexed row
- * @param col zero-indexed column
- * @return vehicle id character, or '\0'
- */
+    // Returns the occupant id at cell (row, col), or '\0' if empty.
+    // @param row zero-indexed row
+    // @param col zero-indexed column
+    // @return vehicle id character, or '\0'
     public char getCell(int row, int col) {
         if (!inBounds(row, col)) return '\0';
         return grid[row][col];
     }
 
-    /**
- * Returns a defensive copy of the occupancy grid.
- * @return 2-D char array where each entry is a vehicle id or '\0'
- */
+    // Returns a defensive copy of the occupancy grid.
+    // @return 2-D char array where each entry is a vehicle id or '\0'
     public char[][] getGrid() {
         char[][] copy = new char[rows][cols];
         for (int r = 0; r < rows; r++) copy[r] = Arrays.copyOf(grid[r], cols);
         return copy;
     }
 
-    /**
- * Returns the number of rows on this board (N).
- * @return row count
- */
+    // Returns the number of rows on this board (N).
+    // @return row count
     public int getRows() { return rows; }
 
-    /**
- * Returns the number of columns on this board (M).
- * @return column count
- */
+    // Returns the number of columns on this board (M).
+    // @return column count
     public int getCols() { return cols; }
     // Bounds checking
-    /**
- * Returns true if the given position is within the board boundaries.
- * @param p the position to test
- * @return true if 0 <= row < rows and 0 <= col < cols
- */
+    // Returns true if the given position is within the board boundaries.
+    // @param p the position to test
+    // @return true if 0 <= row < rows and 0 <= col < cols
     public boolean inBounds(Position p) { return inBounds(p.row(), p.col()); }
 
-    /**
- * Returns true if (row, col) is within the board boundaries.
- * @param row zero-indexed row
- * @param col zero-indexed column
- * @return true if within bounds
- */
+    // Returns true if (row, col) is within the board boundaries.
+    // @param row zero-indexed row
+    // @param col zero-indexed column
+    // @return true if within bounds
     public boolean inBounds(int row, int col) {
         return row >= 0 && row < rows && col >= 0 && col < cols;
     }
     // Validation
-    /**
- * Validates that this board configuration is playable.
- * @return a list of validation error messages; empty if the board is valid
- */
+    // Validates that this board configuration is playable.
+    // @return a list of validation error messages; empty if the board is valid
     public List<String> validate() {
         List<String> errors = new ArrayList<>();
 
@@ -334,10 +274,8 @@ public class Board {
         return errors;
     }
     // String representation
-    /**
- * Returns an ASCII-art representation of the board for debugging.
- * @return multi-line string board representation
- */
+    // Returns an ASCII-art representation of the board for debugging.
+    // @return multi-line string board representation
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

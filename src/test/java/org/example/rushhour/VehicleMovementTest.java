@@ -8,17 +8,15 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Unit tests for Vehicle movement rules.
- *
- * <p>Tests cover:
- * <ul>
- *   <li>Axis enforcement (horizontal car cannot move vertically)</li>
- *   <li>Blocking by obstacle (ray-cast stops at occupied cell)</li>
- *   <li>Valid slides of varying distances</li>
- *   <li>Occupied position computation</li>
- * </ul>
- */
+// Unit tests for Vehicle movement rules.
+//
+// <p>Tests cover:
+// <ul>
+//   <li>Axis enforcement (horizontal car cannot move vertically)</li>
+//   <li>Blocking by obstacle (ray-cast stops at occupied cell)</li>
+//   <li>Valid slides of varying distances</li>
+//   <li>Occupied position computation</li>
+// </ul>
 class VehicleMovementTest {
 
     // --- helper: build a minimal board with just one car ---

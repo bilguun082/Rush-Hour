@@ -5,15 +5,11 @@ import org.example.rushhour.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Factory Method Pattern - Concrete loader for the hardcoded default 6×12 Rush Hour board.
- */
+// Factory Method Pattern - Concrete loader for the hardcoded default 6×12 Rush Hour board.
 public class DefaultBoardLoader extends BoardLoader {
 
-    /**
- * Builds and returns the default 6×12 Rush Hour board.
- * @return the hardcoded default Board
- */
+    // Builds and returns the default 6×12 Rush Hour board.
+    // @return the hardcoded default Board
     @Override
     public Board load() {
         List<Vehicle> vehicles = new ArrayList<>();

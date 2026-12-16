@@ -7,17 +7,15 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Unit tests for boundary collision detection.
- *
- * <p>Tests cover:
- * <ul>
- *   <li>Car cannot move past the left boundary (col &lt; 0)</li>
- *   <li>Car cannot move past the right boundary (col &ge; COLS) for non-target cars</li>
- *   <li>Target car CAN exit through its designated phantom exit cell</li>
- *   <li>Non-target car CANNOT exit through the exit cell</li>
- * </ul>
- */
+// Unit tests for boundary collision detection.
+//
+// <p>Tests cover:
+// <ul>
+//   <li>Car cannot move past the left boundary (col &lt; 0)</li>
+//   <li>Car cannot move past the right boundary (col &ge; COLS) for non-target cars</li>
+//   <li>Target car CAN exit through its designated phantom exit cell</li>
+//   <li>Non-target car CANNOT exit through the exit cell</li>
+// </ul>
 class BoundaryCollisionTest {
 
     private Board singleCarBoard(Vehicle car) {

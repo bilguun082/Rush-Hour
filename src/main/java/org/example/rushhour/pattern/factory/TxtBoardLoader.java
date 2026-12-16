@@ -8,28 +8,20 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Factory Method Pattern - Concrete loader that reads a board configuration from a plain-text (.
- */
+// Factory Method Pattern - Concrete loader that reads a board configuration from a plain-text (.
 public class TxtBoardLoader extends BoardLoader {
 
-    /**
- * Classpath-relative or absolute path to the text file.
- */
+    // Classpath-relative or absolute path to the text file.
     private final String resourcePath;
     // Constructor
-    /**
- * Creates a text loader for the given classpath resource path.
- * @param resourcePath path to the .txt file (classpath-relative)
- */
+    // Creates a text loader for the given classpath resource path.
+    // @param resourcePath path to the .txt file (classpath-relative)
     public TxtBoardLoader(String resourcePath) {
         this.resourcePath = resourcePath;
     }
     // BoardLoader
-    /**
- * Loads the board from the text file, or falls back to the default board if the resource is missing or contains a parse error.
- * @return a valid Board; never null
- */
+    // Loads the board from the text file, or falls back to the default board if the resource is missing or contains a parse error.
+    // @return a valid Board; never null
     @Override
     public Board load() {
         InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);

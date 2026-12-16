@@ -8,17 +8,15 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Unit tests for the AI move generator.
- *
- * <p>Tests cover:
- * <ul>
- *   <li>Locked board → zero moves generated, no exception</li>
- *   <li>Every generated move passes {@link Board#canMove} (all moves are legal)</li>
- *   <li>Correct move count on a known simple board</li>
- *   <li>{@link RandomAiEngine#pickRandom} throws on an empty list</li>
- * </ul>
- */
+// Unit tests for the AI move generator.
+//
+// <p>Tests cover:
+// <ul>
+//   <li>Locked board → zero moves generated, no exception</li>
+//   <li>Every generated move passes {@link Board#canMove} (all moves are legal)</li>
+//   <li>Correct move count on a known simple board</li>
+//   <li>{@link RandomAiEngine#pickRandom} throws on an empty list</li>
+// </ul>
 class AiGenerationTest {
 
     private final RandomAiEngine engine = new RandomAiEngine();

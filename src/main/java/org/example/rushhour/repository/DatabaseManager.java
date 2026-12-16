@@ -2,33 +2,23 @@ package org.example.rushhour.repository;
 
 import java.sql.*;
 
-/**
- * Manages the lifecycle of the embedded H2 database connection.
- */
+// Manages the lifecycle of the embedded H2 database connection.
 public class DatabaseManager {
 
-    /**
- * JDBC URL for H2 file-mode database.
- */
+    // JDBC URL for H2 file-mode database.
     private static final String JDBC_URL  = "jdbc:h2:./data/rushhour_db;DB_CLOSE_DELAY=-1";
     private static final String JDBC_USER = "sa";
     private static final String JDBC_PASS = "";
 
-    /**
- * Singleton connection instance.
- */
+    // Singleton connection instance.
     private static Connection connection;
 
-    /**
- * Private constructor - utility class.
- */
+    // Private constructor - utility class.
     private DatabaseManager() { }
     // Connection management
-    /**
- * Returns the shared JDBC Connection, creating and initialising it on the first call.
- * @return the open database connection
- * @throws SQLException if the connection cannot be established
- */
+    // Returns the shared JDBC Connection, creating and initialising it on the first call.
+    // @return the open database connection
+    // @throws SQLException if the connection cannot be established
     public static synchronized Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
             try {
@@ -42,11 +32,9 @@ public class DatabaseManager {
         return connection;
     }
 
-    /**
- * Creates all required tables if they do not already exist.
- * @param conn the active database connection
- * @throws SQLException if DDL execution fails
- */
+    // Creates all required tables if they do not already exist.
+    // @param conn the active database connection
+    // @throws SQLException if DDL execution fails
     private static void initSchema(Connection conn) throws SQLException {
         try (Statement stmt = conn.createStatement()) {
             // Game results table — one row per completed game
@@ -77,9 +65,7 @@ public class DatabaseManager {
         }
     }
     // Lifecycle
-    /**
- * Closes the shared database connection.
- */
+    // Closes the shared database connection.
     public static synchronized void close() {
         if (connection != null) {
             try {

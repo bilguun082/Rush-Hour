@@ -15,10 +15,8 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Exhaustive integration tests for relational database persistence (H2)
- * using {@link GameResultRepository} and {@link DatabaseManager}.
- */
+// Exhaustive integration tests for relational database persistence (H2)
+// using {@link GameResultRepository} and {@link DatabaseManager}.
 class DatabaseRepositoryTest {
 
     private GameResultRepository repository;
